@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conchavo — intriga na Corte</title>
+<meta name="description" content="Jogo de blefe e influência para jogar online com os amigos.">
+<meta name="theme-color" content="#1a0a10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0a10;--bg2:#24101a;--card:#2e1520;--card2:#3b1c29;--line:rgba(240,222,190,.12);--line2:rgba(240,222,190,.25);
+--ink:#f3e6cf;--muted:#c3a88f;--gold:#d9b45a;--gold2:#f3d78e;--red:#d9475a;--green:#7fd18f;--fd:'Cormorant Garamond',Georgia,serif;--fb:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:var(--fb);font-size:15px;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1000px 600px at 50% -10%,rgba(217,180,90,.13),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(44,122,82,.12),transparent 60%),
+ repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 12px),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer} button:disabled{cursor:default}
+input{font:inherit;color:var(--ink)}
+main{max-width:1280px;margin:0 auto;padding:14px 14px 60px}
+h1,h2,h3{font-family:var(--fd);margin:0;font-weight:700}
+h2{font-size:24px;margin:0 0 10px} h3{font-size:20px}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.panel{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.btn{background:var(--card2);border:1px solid var(--line2);border-radius:11px;padding:11px 16px;font-weight:600;transition:.15s}
+.btn:hover:not(:disabled){border-color:var(--gold);background:#4a2334}
+.btn:disabled{opacity:.45}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1408;border-color:var(--gold);font-family:var(--fd);font-weight:700;font-size:20px}
+.btn.red{background:linear-gradient(180deg,#ef6a7a,var(--red));border-color:var(--red);color:#fff;font-weight:800}
+.btn.big{padding:14px 18px;font-size:17px}
+.btn.gold.big{font-size:22px;width:100%}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.link{background:none;border:0;color:var(--muted);padding:6px 0} .link:hover{color:var(--ink)} .link.center{display:block;margin:12px auto 0}
+.tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.tag.gold{color:var(--gold);border-color:rgba(217,180,90,.5)} .tag.red{color:var(--red);border-color:rgba(217,71,90,.5)}
+.x{background:none;border:0;color:var(--muted);font-size:14px;padding:2px 6px} .x:hover{color:var(--red)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:2px 0 12px}
+.top>:first-child{justify-self:start} .top>:last-child{justify-self:end}
+.brand{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+
+/* cartas */
+.card{--rc:#555;position:relative;width:118px;height:168px;border-radius:12px;padding:10px 9px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 85%,#fff 15%),var(--rc) 55%,color-mix(in srgb,var(--rc) 70%,#000 30%));
+ border:2px solid rgba(243,215,142,.75);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),inset 0 0 0 5px rgba(243,215,142,.35),0 8px 18px rgba(0,0,0,.45);flex:none;transition:transform .15s}
+.card .ci{font-size:46px;margin-top:8px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.card .cn{font-family:var(--fd);font-weight:700;font-size:21px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);margin-top:2px}
+.card .cd{font-size:10.5px;line-height:1.3;color:rgba(255,255,255,.88);margin-top:6px}
+.card.back{background:repeating-linear-gradient(45deg,#5a1f30 0 6px,#4a1828 6px 12px);display:grid;place-items:center}
+.card.back span{font-size:40px;color:var(--gold);text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.card.dead{filter:grayscale(.85) brightness(.6)}
+.card .x{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:rgba(217,71,90,.9);padding:0}
+.card.sm{width:46px;height:66px;border-radius:7px;padding:4px 2px;border-width:1.5px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.4)}
+.card.sm .ci{font-size:20px;margin-top:3px} .card.sm .cn{font-size:11px} .card.sm.back span{font-size:20px} .card.sm .x{font-size:30px}
+.card.mini{width:72px;height:102px;padding:6px} .card.mini .ci{font-size:30px} .card.mini .cn{font-size:14px}
+.card.choose{cursor:pointer;animation:wobble 1s infinite;box-shadow:0 0 0 3px var(--red),0 8px 18px rgba(0,0,0,.45)}
+.card.choose:hover{transform:translateY(-6px)}
+@keyframes wobble{50%{transform:translateY(-3px)}}
+.pool .card{cursor:pointer} .pool .card:hover{transform:translateY(-4px)}
+.card.picked{box-shadow:0 0 0 4px var(--gold2),0 10px 20px rgba(0,0,0,.5);transform:translateY(-8px)}
+
+/* home */
+.home{max-width:620px}
+.hero{text-align:center;padding:26px 0 6px}
+.fan{display:flex;justify-content:center;height:130px;position:relative;margin-bottom:6px}
+.fan .card{position:absolute;left:50%;transform-origin:50% 120%;transform:translateX(-50%) rotate(calc((var(--i) - 2) * 14deg));animation:deal .6s both;animation-delay:calc(var(--i)*90ms)}
+@keyframes deal{from{opacity:0;transform:translateX(-50%) translateY(40px) rotate(0)}}
+.hero h1{font-size:72px;line-height:1;color:var(--gold2);text-shadow:0 4px 30px rgba(217,180,90,.35);letter-spacing:.02em}
+.kick{text-transform:uppercase;letter-spacing:.32em;color:var(--muted);font-size:12.5px;margin:8px 0 14px}
+.lede{color:#e6d3bc;line-height:1.55;max-width:520px;margin:0 auto}
+.start{margin-top:22px}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.fld input,.joinrow input,.share input{width:100%;background:#13060b;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;outline:none}
+.fld input:focus,.joinrow input:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.joinrow{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
+.joinrow input{font-family:var(--fd);font-size:24px;letter-spacing:.3em;text-align:center;text-transform:uppercase}
+.invite{text-align:center;color:var(--gold);margin-bottom:8px}
+.foot{text-align:center;color:#8a6c5e;font-size:12px;margin-top:22px}
+
+/* lobby */
+.lobby{max-width:760px}
+.room{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center} .room p{grid-column:1/-1;margin:0}
+.code span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.code strong{font-family:var(--fd);font-size:46px;letter-spacing:.14em;color:var(--gold);line-height:1}
+.share{display:grid;grid-template-columns:1fr auto;gap:8px} .share input{font-size:12.5px;color:var(--muted)}
+.seats{list-style:none;margin:0;padding:0}
+.seats li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.seats li em{color:var(--muted);font-style:normal;font-size:13px} .seats .x{margin-left:auto}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a1408;font-weight:800}
+.segs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.seg{background:#13060b;border:1px solid var(--line2);border-radius:10px;padding:8px 12px}
+.seg.on{background:var(--gold);color:#2a1408;border-color:var(--gold);font-weight:700} .seg:disabled{opacity:.8}
+.cta{position:sticky;bottom:12px;z-index:5}
+.waiting{text-align:center;padding:15px;border:1px dashed var(--line2);border-radius:12px;color:var(--muted);background:rgba(26,10,16,.92)}
+
+/* jogo */
+.ggrid{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.table{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.seat{position:relative;background:linear-gradient(180deg,#2a1320,#1f0d16);border:1px solid var(--line);border-radius:14px;padding:10px;transition:.15s}
+.seat.turn{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,180,90,.35),0 0 30px rgba(217,180,90,.15)}
+.seat.out{opacity:.45}
+.seat.win{border-color:var(--gold2);box-shadow:0 0 0 3px var(--gold2)}
+.seat.tgt{cursor:pointer;border-color:var(--red);animation:pulse 1s infinite}
+.seat.tgt:hover{background:#3a1622}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(217,71,90,.35)}}
+.sh{display:flex;align-items:center;gap:6px;margin-bottom:7px} .sh b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh small{font-size:12px} .sh .off{color:var(--red)}
+.sc{display:flex;gap:6px}
+.sf{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;flex-wrap:wrap}
+.coins b{font-family:var(--fd);font-size:20px}
+.think{color:var(--gold);animation:blink 1s infinite} @keyframes blink{50%{opacity:.35}}
+.ok{color:var(--green)} .dead{color:var(--red);font-weight:700}
+.tgtlbl{position:absolute;top:8px;right:8px;font-size:11px;background:var(--red);color:#fff;padding:2px 7px;border-radius:6px;font-weight:700}
+.court{display:flex;gap:14px;align-items:center;background:radial-gradient(ellipse at 50% 0,rgba(217,180,90,.12),transparent 70%),#170810;border:1px solid rgba(217,180,90,.3);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.deck{display:flex;flex-direction:column;align-items:center;gap:4px} .deck small{font-size:11px;color:var(--muted);white-space:nowrap}
+.sit{flex:1;font-size:16px;line-height:1.45}
+.tbar{display:flex;align-items:center;gap:8px;margin-top:8px} .tbar i{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.tbar em{display:block;height:100%;background:var(--gold);transition:width .2s linear} .tbar span{font-size:12px;color:var(--muted);min-width:28px}
+.hurry .tbar em{background:var(--red)}
+.mine.turn{border-color:rgba(217,180,90,.6)} .mine.out .hand{opacity:.5}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hand{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.abtn{--rc:#4a2334;position:relative;text-align:left;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 55%,#1a0a10),#1a0a10);border:1px solid var(--line2);border-radius:12px;padding:10px 11px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;transition:.15s}
+.abtn .ai{grid-row:1/3;font-size:24px} .abtn b{font-size:15px} .abtn small{font-size:11.5px;color:var(--muted);grid-column:2}
+.abtn em{position:absolute;top:-8px;right:8px;font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px}
+em.yes{background:var(--green);color:#0d2412} em.bl{background:var(--red);color:#fff}
+.abtn:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.abtn.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.abtn:disabled{opacity:.35}
+.pickbar,.must{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(217,71,90,.14);border:1px solid rgba(217,71,90,.45);font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.must{background:rgba(217,180,90,.12);border-color:rgba(217,180,90,.45)}
+.react{border:1px solid rgba(217,180,90,.45);background:rgba(217,180,90,.07);border-radius:14px;padding:14px}
+.react.wait{border-color:var(--line);background:rgba(0,0,0,.15)}
+.react .q{font-size:16px;line-height:1.45;margin-bottom:10px}
+.react.wait .q{margin:0;color:#e6d3bc}
+.rb{display:flex;gap:10px;flex-wrap:wrap}
+.blockb{--rc:#444;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 65%,#1a0a10),#1a0a10)}
+.blockb em{position:absolute;top:-8px;right:8px;font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px}
+.pool{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.endbox{text-align:center;padding:10px}
+.crown{font-size:56px;animation:deal .6s} .endbox h2{font-size:34px;color:var(--gold2)}
+.sheet h3 small{font-family:var(--fb);font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
+.sr{--rc:#444;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.sr .si{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:19px;background:var(--rc);flex:none;border:1px solid rgba(243,215,142,.5)}
+.sr b{font-family:var(--fd);font-size:17px;display:block} .sr small{display:block;font-size:11.5px;color:#e0ccb4;line-height:1.35} .sr small.bk{color:var(--muted)}
+.sr.gen .si{background:#3b1c29}
+.log ul{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.log li{font-size:12.5px;padding:5px 0 5px 9px;border-left:3px solid var(--line2);margin-bottom:3px;color:#e6d3bc}
+.log li:first-child{animation:fadein .4s}
+.log li.k-big{border-color:var(--gold)} .log li.k-bluff{border-color:var(--red);color:#ffb3bd} .log li.k-reveal{border-color:var(--green)} .log li.k-lose{border-color:#8a6c5e} .log li.k-claim{border-color:#9b7ad1} .log li.k-win{border-color:var(--gold2);color:var(--gold2);font-weight:700}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}}
+.flash{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%);max-width:min(640px,90vw);text-align:center;font-family:var(--fd);font-weight:700;font-size:30px;line-height:1.2;padding:16px 24px;border-radius:16px;background:rgba(20,6,12,.94);border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:70;pointer-events:none;animation:flashin 2.6s forwards}
+.flash.k-bluff{border-color:var(--red);color:#ffb3bd} .flash.k-reveal{border-color:var(--green)} .flash.k-win{color:var(--gold2)}
+@keyframes flashin{0%{opacity:0;transform:translate(-50%,-40%) scale(.85)}10%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(8,2,5,.78);z-index:80;display:grid;place-items:center;padding:16px;overflow:auto}
+.mbox{position:relative;max-width:700px;width:100%;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px 24px;line-height:1.55}
+.mbox h2{font-size:32px;color:var(--gold)} .mbox h3{margin:16px 0 4px;color:var(--gold2)} .mbox li{margin-bottom:5px}
+.x.big{position:absolute;top:10px;right:12px;font-size:20px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#2a1408;padding:11px 16px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#netbar{display:none;position:fixed;top:0;left:0;right:0;z-index:95;background:var(--red);color:#fff;text-align:center;font-weight:600;font-size:14px;padding:8px}
+#netbar.on{display:block}
+@media (max-width:980px){.ggrid{grid-template-columns:1fr} .colS{order:2}}
+@media (max-width:560px){
+  main{padding:8px 8px 40px} .hero h1{font-size:56px} .two{grid-template-columns:1fr} .room{grid-template-columns:1fr}
+  .table{grid-template-columns:1fr 1fr;gap:7px} .seat{padding:8px} .card.sm{width:40px;height:58px} .card.sm .ci{font-size:17px} .card.sm .cn{font-size:9.5px}
+  .card{width:104px;height:150px} .card .ci{font-size:38px} .card .cn{font-size:18px} .card .cd{font-size:9.5px}
+  .acts{grid-template-columns:1fr 1fr} .abtn small{display:none}
+  .sit{font-size:14.5px} .flash{font-size:22px}
+  .rb .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="netbar" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+// ===== CONCHAVO — regras e motor =====
+// Jogo de blefe e influência. Tema, nomes e textos são originais.
+const ROLES = {
+  barao:    { n: 'Barão',    i: '👑', c: '#7a3b8f', act: 'Cobrar imposto: +3 moedas.', block: 'Bloqueia o "Pedir favor".' },
+  capanga:  { n: 'Capanga',  i: '🗡️', c: '#3d3a38', act: 'Emboscada: pague 3 e um rival perde uma influência.', block: '—' },
+  baronesa: { n: 'Baronesa', i: '🎭', c: '#a8323e', act: '—', block: 'Bloqueia emboscadas contra você.' },
+  capitao:  { n: 'Capitão',  i: '⚓', c: '#22609e', act: 'Extorquir: tome 2 moedas de um rival.', block: 'Bloqueia extorsões contra você.' },
+  diplomata:{ n: 'Diplomata',i: '📜', c: '#2c7a52', act: 'Tramar: compre 2 cartas e devolva 2.', block: 'Bloqueia extorsões contra você.' },
+};
+const ROLE_KEYS = Object.keys(ROLES);
+const ACTIONS = {
+  renda:     { n: 'Renda', i: '🪙', d: '+1 moeda. Ninguém impede.' },
+  favor:     { n: 'Pedir favor', i: '🤝', d: '+2 moedas. O Barão pode bloquear.', blockBy: ['barao'], anyBlock: true },
+  golpe:     { n: 'Golpe', i: '💥', d: 'Pague 7: um rival perde uma influência. Não dá para impedir.', cost: 7, target: true },
+  imposto:   { n: 'Cobrar imposto', i: '👑', d: '+3 moedas.', claim: 'barao' },
+  emboscada: { n: 'Emboscada', i: '🗡️', d: 'Pague 3: um rival perde uma influência.', claim: 'capanga', cost: 3, target: true, blockBy: ['baronesa'] },
+  extorquir: { n: 'Extorquir', i: '⚓', d: 'Tome 2 moedas de um rival.', claim: 'capitao', target: true, blockBy: ['capitao', 'diplomata'] },
+  tramar:    { n: 'Tramar', i: '📜', d: 'Compre 2 cartas do baralho e devolva 2.', claim: 'diplomata' },
+};
+const ACT_ORDER = ['renda', 'favor', 'golpe', 'imposto', 'emboscada', 'extorquir', 'tramar'];
+
+function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isAlive = p => p.cards.some(c => !c.dead);
+const influence = p => p.cards.filter(c => !c.dead).length;
+const holds = (p, r) => p.cards.some(c => !c.dead && c.r === r);
+const aliveIds = G => G.order.filter(id => isAlive(G.players[id]));
+const nm = (G, id) => G.players[id].name;
+const rn = r => ROLES[r].i + ' ' + ROLES[r].n;
+
+function createGame(players) {
+  const deck = shuffleArr(ROLE_KEYS.flatMap(r => [r, r, r]));
+  const order = shuffleArr(players.map(p => p.id));
+  const G = { order, players: {}, deck, turn: null, lossQ: [], log: [], ended: false, winner: null, stageId: 0, n: 0, turnNo: 0 };
+  order.forEach((id, k) => {
+    const src = players.find(p => p.id === id);
+    G.players[id] = { id, name: src.name, bot: !!src.bot, coins: order.length === 2 && k === 0 ? 1 : 2, cards: [{ r: deck.pop(), dead: false }, { r: deck.pop(), dead: false }] };
+  });
+  log(G, 'A Corte se reúne. Que comecem os conchavos!');
+  startTurn(G, 0);
+  return G;
+}
+function log(G, t, kind) { G.log.push({ t, k: kind || '', n: ++G.n }); if (G.log.length > 60) G.log.shift(); }
+function setStage(G, stage, eligible) { G.turn.stage = stage; G.turn.eligible = eligible || []; G.turn.passed = []; G.stageId++; }
+function startTurn(G, idx) {
+  const n = G.order.length;
+  for (let k = 0; k < n; k++) { const id = G.order[(idx + k) % n]; if (isAlive(G.players[id])) { G.turnIdx = (idx + k) % n; break; } }
+  G.turnNo++;
+  G.turn = { pid: G.order[G.turnIdx], act: null, target: null, claim: null, next: null, pool: null, stage: 'choose', eligible: [], passed: [] };
+  G.turn.eligible = [G.turn.pid]; G.stageId++;
+}
+function checkEnd(G) {
+  const al = aliveIds(G);
+  if (al.length <= 1) {
+    G.ended = true; G.winner = al[0] || null; G.turn = { ...G.turn, stage: 'over', eligible: [] }; G.stageId++;
+    if (G.winner) log(G, `👑 ${nm(G, G.winner)} domina a Corte e vence!`, 'win');
+    return true;
+  }
+  return false;
+}
+function endTurn(G) { if (checkEnd(G)) return; startTurn(G, G.turnIdx + 1); }
+
+function queueLoss(G, pid, why) { G.lossQ.push({ pid, why }); }
+function runLoss(G) {
+  while (G.lossQ.length) {
+    const q = G.lossQ[0], p = G.players[q.pid];
+    if (!isAlive(p)) { G.lossQ.shift(); continue; }
+    const al = p.cards.map((c, i) => c.dead ? -1 : i).filter(i => i >= 0);
+    if (al.length === 1) { loseCard(G, q.pid, al[0]); G.lossQ.shift(); continue; }
+    setStage(G, 'lose', [q.pid]); G.turn.loseWhy = q.why; return;
+  }
+  if (checkEnd(G)) return;
+  const nx = G.turn.next; G.turn.next = null;
+  if (nx === 'claimOk') claimOk(G);
+  else if (nx === 'resolve') resolve(G);
+  else endTurn(G);
+}
+function loseCard(G, pid, i) {
+  const p = G.players[pid]; p.cards[i].dead = true;
+  log(G, `${p.name} perde influência: revela ${rn(p.cards[i].r)}${isAlive(p) ? '' : ' — e está fora do jogo!'}`, 'lose');
+}
+function swapCard(G, pid, role) {
+  const p = G.players[pid], i = p.cards.findIndex(c => !c.dead && c.r === role);
+  G.deck.push(role); shuffleArr(G.deck); p.cards[i] = { r: G.deck.pop(), dead: false };
+}
+
+function openChallenge(G, claim) {
+  G.turn.claim = claim;
+  setStage(G, 'challenge', aliveIds(G).filter(id => id !== claim.pid));
+}
+function claimOk(G) {
+  const t = G.turn, A = ACTIONS[t.act];
+  if (A.blockBy && !A.anyBlock) {
+    if (!isAlive(G.players[t.target])) return endTurn(G);
+    return setStage(G, 'block', [t.target]);
+  }
+  resolve(G);
+}
+function resolve(G) {
+  const t = G.turn, P = G.players[t.pid];
+  switch (t.act) {
+    case 'imposto': P.coins += 3; log(G, `${P.name} cobra imposto: +3 moedas`); break;
+    case 'favor': P.coins += 2; log(G, `${P.name} recebe o favor: +2 moedas`); break;
+    case 'extorquir': { const T = G.players[t.target], k = Math.min(2, T.coins); T.coins -= k; P.coins += k; log(G, `${P.name} extorque ${k} moeda${k === 1 ? '' : 's'} de ${T.name}`); break; }
+    case 'emboscada':
+      if (isAlive(G.players[t.target])) { log(G, `A emboscada contra ${nm(G, t.target)} dá certo`); queueLoss(G, t.target, 'emboscada'); t.next = 'end'; return runLoss(G); }
+      break;
+    case 'tramar': {
+      const keep = influence(P), drawn = [G.deck.pop(), G.deck.pop()];
+      t.pool = [...P.cards.filter(c => !c.dead).map(c => c.r), ...drawn]; t.keep = keep;
+      log(G, `${P.name} trama com o Diplomata e olha 2 cartas do baralho`);
+      return setStage(G, 'exchange', [t.pid]);
+    }
+  }
+  endTurn(G);
+}
+
+// ---------- ações ----------
+// {type:'act', act, target} | {type:'challenge'} | {type:'pass'} | {type:'block', role} | {type:'lose', i} | {type:'keep', idx:[...]} | {type:'auto'}
+function applyAction(G, pid, a) {
+  if (G.ended) return 'O jogo acabou.';
+  const t = G.turn; if (!a || typeof a !== 'object') return 'Ação inválida.';
+  if (!t.eligible.includes(pid) || t.passed.includes(pid)) return 'Agora não é com você.';
+  const P = G.players[pid];
+  switch (t.stage) {
+    case 'choose': {
+      if (a.type !== 'act') return 'Escolha uma ação.';
+      const A = ACTIONS[a.act]; if (!A) return 'Ação inválida.';
+      if (P.coins >= 10 && a.act !== 'golpe') return 'Com 10 moedas ou mais, o Golpe é obrigatório.';
+      if (A.cost && P.coins < A.cost) return `Você precisa de ${A.cost} moedas.`;
+      if (A.target) { const T = G.players[a.target]; if (!T || a.target === pid || !isAlive(T)) return 'Escolha um rival válido.'; t.target = a.target; }
+      t.act = a.act; if (A.cost) P.coins -= A.cost;
+      const tgt = A.target ? ` contra ${nm(G, a.target)}` : '';
+      if (a.act === 'renda') { P.coins += 1; log(G, `${P.name} recolhe renda: +1 moeda`); endTurn(G); return null; }
+      if (a.act === 'golpe') { log(G, `💥 ${P.name} dá um Golpe${tgt}!`, 'big'); queueLoss(G, a.target, 'golpe'); t.next = 'end'; runLoss(G); return null; }
+      if (a.act === 'favor') { log(G, `${P.name} pede um favor (+2)`); setStage(G, 'block', aliveIds(G).filter(id => id !== pid)); return null; }
+      log(G, `${P.name} diz ter ${rn(A.claim)}: ${A.n}${tgt}`, 'claim');
+      openChallenge(G, { pid, role: A.claim, kind: 'action' }); return null;
+    }
+    case 'challenge': {
+      if (a.type === 'pass') { t.passed.push(pid); if (t.eligible.every(id => t.passed.includes(id) || !isAlive(G.players[id]))) afterNoChallenge(G); return null; }
+      if (a.type !== 'challenge') return 'Desafie ou deixe passar.';
+      const cl = t.claim, C = G.players[cl.pid];
+      log(G, `⚔️ ${P.name} desafia ${C.name}!`, 'big');
+      if (holds(C, cl.role)) {
+        log(G, `${C.name} mostra ${rn(cl.role)} — era verdade! ${P.name} perde influência`, 'reveal');
+        swapCard(G, cl.pid, cl.role);
+        queueLoss(G, pid, 'desafio perdido');
+        t.next = cl.kind === 'action' ? 'claimOk' : 'end';
+        if (cl.kind === 'block') log(G, `A ação de ${nm(G, t.pid)} fica bloqueada`);
+      } else {
+        log(G, `${C.name} blefava! Não tinha ${rn(cl.role)}`, 'bluff');
+        queueLoss(G, cl.pid, 'blefe descoberto');
+        if (cl.kind === 'action') { t.next = 'end'; } else { t.next = 'resolve'; }
+      }
+      runLoss(G); return null;
+    }
+    case 'block': {
+      if (a.type === 'pass') { t.passed.push(pid); if (t.eligible.every(id => t.passed.includes(id))) resolve(G); return null; }
+      if (a.type !== 'block') return 'Bloqueie ou deixe passar.';
+      const A = ACTIONS[t.act]; if (!A.blockBy || !A.blockBy.includes(a.role)) return 'Esse personagem não bloqueia essa ação.';
+      log(G, `🛡️ ${P.name} bloqueia com ${rn(a.role)}`, 'claim');
+      openChallenge(G, { pid, role: a.role, kind: 'block' }); return null;
+    }
+    case 'lose': {
+      if (a.type !== 'lose') return 'Escolha uma carta para revelar.';
+      const c = P.cards[a.i]; if (!c || c.dead) return 'Carta inválida.';
+      loseCard(G, pid, a.i); G.lossQ.shift(); runLoss(G); return null;
+    }
+    case 'exchange': {
+      if (a.type !== 'keep') return 'Escolha as cartas que vai manter.';
+      const idx = [...new Set(a.idx)].filter(i => Number.isInteger(i) && i >= 0 && i < t.pool.length);
+      if (idx.length !== t.keep) return `Escolha ${t.keep} carta${t.keep > 1 ? 's' : ''}.`;
+      const kept = idx.map(i => t.pool[i]), back = t.pool.filter((_, i) => !idx.includes(i));
+      let k = 0; P.cards.forEach(c => { if (!c.dead) c.r = kept[k++]; });
+      G.deck.push(...back); shuffleArr(G.deck); t.pool = null;
+      log(G, `${P.name} devolve 2 cartas ao baralho`);
+      endTurn(G); return null;
+    }
+  }
+  return 'Ação inválida.';
+}
+function afterNoChallenge(G) {
+  const cl = G.turn.claim;
+  if (cl.kind === 'action') claimOk(G);
+  else { log(G, `O bloqueio de ${nm(G, cl.pid)} vale. A ação de ${nm(G, G.turn.pid)} não acontece`); endTurn(G); }
+}
+// tempo esgotado: decisão padrão para quem está pendente
+function timeoutAction(G, pid) {
+  const t = G.turn, P = G.players[pid];
+  if (t.stage === 'choose') {
+    if (P.coins >= 10) { const tg = aliveIds(G).find(id => id !== pid); return { type: 'act', act: 'golpe', target: tg }; }
+    return { type: 'act', act: 'renda' };
+  }
+  if (t.stage === 'challenge' || t.stage === 'block') return { type: 'pass' };
+  if (t.stage === 'lose') return { type: 'lose', i: P.cards.findIndex(c => !c.dead) };
+  if (t.stage === 'exchange') return { type: 'keep', idx: [...Array(t.keep).keys()] };
+  return null;
+}
+// visão do jogo para um jogador (esconde cartas alheias e o baralho)
+function viewFor(G, pid) {
+  const v = JSON.parse(JSON.stringify(G));
+  v.deck = G.deck.length;
+  for (const id of Object.keys(v.players)) {
+    if (id === pid || G.ended) continue;
+    v.players[id].cards = v.players[id].cards.map(c => c.dead ? c : { r: null, dead: false });
+  }
+  if (v.turn && v.turn.pool && v.turn.pid !== pid) v.turn.pool = null;
+  return v;
+}
+
+// ---------- robô ----------
+const VALUE = { barao: 5, capanga: 4, capitao: 3.5, baronesa: 3, diplomata: 2.5 };
+function seen(G, pid, role) {
+  let n = 0;
+  for (const id of G.order) for (const c of G.players[id].cards) if (c.r === role && (c.dead || id === pid)) n++;
+  return n;
+}
+function threat(G, id) { const p = G.players[id]; return influence(p) * 10 + p.coins; }
+function botDecide(G, pid) {
+  const t = G.turn, P = G.players[pid], R = Math.random;
+  const rivals = aliveIds(G).filter(id => id !== pid).sort((a, b) => threat(G, b) - threat(G, a));
+  if (t.stage === 'choose') {
+    const top = rivals[0];
+    if (P.coins >= 10 || (P.coins >= 7 && R() < 0.9)) return { type: 'act', act: 'golpe', target: top };
+    if (P.coins >= 3 && (holds(P, 'capanga') || R() < 0.08)) return { type: 'act', act: 'emboscada', target: top };
+    const rich = rivals.filter(id => G.players[id].coins >= 2).sort((a, b) => G.players[b].coins - G.players[a].coins)[0];
+    if (holds(P, 'barao') && R() < 0.85) return { type: 'act', act: 'imposto' };
+    if (rich && holds(P, 'capitao') && R() < 0.8) return { type: 'act', act: 'extorquir', target: rich };
+    if (holds(P, 'diplomata') && R() < 0.35) return { type: 'act', act: 'tramar' };
+    const r = R();
+    if (r < 0.22) return { type: 'act', act: 'imposto' };
+    if (r < 0.3 && rich) return { type: 'act', act: 'extorquir', target: rich };
+    if (r < 0.65) return { type: 'act', act: 'favor' };
+    return { type: 'act', act: 'renda' };
+  }
+  if (t.stage === 'challenge') {
+    const cl = t.claim;
+    if (seen(G, pid, cl.role) >= 3) return { type: 'challenge' };
+    let p = 0.1;
+    if (cl.kind === 'action' && t.act === 'emboscada' && t.target === pid) p = influence(P) === 1 && !holds(P, 'baronesa') ? 0.45 : 0.15;
+    if (cl.kind === 'action' && t.act === 'extorquir' && t.target === pid) p = 0.2;
+    if (cl.kind === 'block' && t.pid === pid) p = 0.25;
+    if (cl.kind === 'action' && t.act === 'imposto') p = 0.08;
+    if (seen(G, pid, cl.role) === 2) p += 0.2;
+    if (influence(P) === 1) p *= 0.6;
+    return R() < p ? { type: 'challenge' } : { type: 'pass' };
+  }
+  if (t.stage === 'block') {
+    const A = ACTIONS[t.act];
+    const real = A.blockBy.find(r => holds(P, r));
+    if (t.act === 'favor') { if (real) return R() < 0.75 ? { type: 'block', role: real } : { type: 'pass' }; return R() < 0.07 ? { type: 'block', role: 'barao' } : { type: 'pass' }; }
+    if (real) return { type: 'block', role: real };
+    const bluff = t.act === 'emboscada' ? (influence(P) === 1 ? 0.55 : 0.25) : (P.coins >= 2 ? 0.25 : 0.05);
+    return R() < bluff ? { type: 'block', role: A.blockBy[Math.floor(R() * A.blockBy.length)] } : { type: 'pass' };
+  }
+  if (t.stage === 'lose') {
+    let best = -1, bv = 99;
+    P.cards.forEach((c, i) => { if (!c.dead && VALUE[c.r] < bv) { bv = VALUE[c.r]; best = i; } });
+    return { type: 'lose', i: best };
+  }
+  if (t.stage === 'exchange') {
+    const idx = t.pool.map((r, i) => [VALUE[r] + (t.pool.indexOf(r) !== i ? -2 : 0), i]).sort((a, b) => b[0] - a[0]).slice(0, t.keep).map(x => x[1]);
+    return { type: 'keep', idx };
+  }
+  return null;
+}
+
+
+// ===== REDE =====
+// As mensagens passam por servidores MQTT públicos (via WebSocket seguro), que funcionam em quase qualquer rede.
+// O anfitrião roda o jogo no navegador dele; os amigos conversam com ele pelo servidor.
+const QS = new URLSearchParams(location.search);
+const USE_LOCAL_NET = QS.get('rede') === 'local';
+const BROKERS = QS.get('broker') ? [QS.get('broker')] : [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://test.mosquitto.org:8081/mqtt',
+];
+const CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const TOPIC = code => 'conchavo/v1/' + code + '/';
+// o último caractere do código diz qual servidor a sala usa
+function codeFor(b) {
+  let c = ''; for (let i = 0; i < 4; i++) c += CODE_ALPHA[Math.floor(Math.random() * 32)];
+  const opts = [...CODE_ALPHA].filter((_, i) => i % BROKERS.length === b);
+  return c + opts[Math.floor(Math.random() * opts.length)];
+}
+const brokerOf = code => Math.max(0, CODE_ALPHA.indexOf(code[4])) % BROKERS.length;
+function withTimeout(p, ms, msg) {
+  return Promise.race([p, new Promise((_, f) => setTimeout(() => f(new Error(msg)), ms))]);
+}
+const rid = (n = 12) => Array.from({ length: n }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
+
+// ---------- cliente MQTT 3.1.1 mínimo sobre WebSocket ----------
+const TE = new TextEncoder(), TD = new TextDecoder();
+function mqStr(s) { const b = TE.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
+function mqLen(n) { const o = []; do { let d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 128; o.push(d); } while (n > 0); return o; }
+function mqPacket(first, body) {
+  const head = [first, ...mqLen(body.length)];
+  const out = new Uint8Array(head.length + body.length); out.set(head, 0); out.set(body, head.length); return out;
+}
+class MqttWS {
+  constructor(url, clientId, will) {
+    this.url = url; this.id = clientId; this.will = will; this.buf = new Uint8Array(0); this.pid = 1;
+    this.onMessage = () => {}; this.onClose = () => {}; this.subacks = new Map();
+  }
+  connect() {
+    return withTimeout(new Promise((ok, fail) => {
+      let ws;
+      try { ws = new WebSocket(this.url, ['mqtt']); } catch (e) { return fail(e); }
+      this.ws = ws; ws.binaryType = 'arraybuffer';
+      this.connOk = ok; this.connFail = fail;
+      ws.onopen = () => {
+        const flags = 0x02 | (this.will ? 0x04 : 0);
+        const body = [...mqStr('MQTT'), 4, flags, 0, 30, ...mqStr(this.id)];
+        if (this.will) body.push(...mqStr(this.will.topic), ...mqStr(this.will.payload));
+        this.raw(mqPacket(0x10, Uint8Array.from(body)));
+      };
+      ws.onmessage = e => this.feed(new Uint8Array(e.data));
+      ws.onerror = () => { if (this.connFail) { this.connFail(new Error('ws')); this.connFail = null; } };
+      ws.onclose = () => {
+        clearInterval(this.ping);
+        if (this.connFail) { this.connFail(new Error('ws closed')); this.connFail = null; }
+        else this.onClose();
+      };
+    }), 9000, 'timeout');
+  }
+  raw(bytes) { if (this.ws && this.ws.readyState === 1) this.ws.send(bytes); }
+  feed(chunk) {
+    const b = new Uint8Array(this.buf.length + chunk.length); b.set(this.buf); b.set(chunk, this.buf.length); this.buf = b;
+    while (this.buf.length >= 2) {
+      let len = 0, mult = 1, i = 1, byte;
+      do { if (i >= this.buf.length) return; byte = this.buf[i++]; len += (byte & 127) * mult; mult *= 128; } while (byte & 128);
+      if (this.buf.length < i + len) return;
+      const type = this.buf[0] >> 4, flags = this.buf[0] & 15, body = this.buf.slice(i, i + len);
+      this.buf = this.buf.slice(i + len);
+      this.handle(type, flags, body);
+    }
+  }
+  handle(type, flags, body) {
+    if (type === 2) { // CONNACK
+      if (body[1] === 0) {
+        this.ping = setInterval(() => this.raw(Uint8Array.from([0xC0, 0])), 20000);
+        if (this.connOk) { this.connOk(); this.connOk = null; this.connFail = null; }
+      } else if (this.connFail) { this.connFail(new Error('connack ' + body[1])); this.connFail = null; }
+    } else if (type === 3) { // PUBLISH
+      const tl = (body[0] << 8) | body[1];
+      const topic = TD.decode(body.slice(2, 2 + tl));
+      const qos = (flags >> 1) & 3; let p = 2 + tl;
+      if (qos > 0) { const id = (body[p] << 8) | body[p + 1]; p += 2; if (qos === 1) this.raw(Uint8Array.from([0x40, 2, id >> 8, id & 255])); }
+      let txt; try { txt = TD.decode(body.slice(p)); } catch (e) { return; }
+      this.onMessage(topic, txt);
+    } else if (type === 9) { // SUBACK
+      const id = (body[0] << 8) | body[1]; const cb = this.subacks.get(id); if (cb) { this.subacks.delete(id); cb(); }
+    }
+  }
+  subscribe(topic) {
+    const id = this.pid++ % 65535 || 1;
+    return withTimeout(new Promise(ok => {
+      this.subacks.set(id, ok);
+      this.raw(mqPacket(0x82, Uint8Array.from([id >> 8, id & 255, ...mqStr(topic), 0])));
+    }), 8000, 'suback');
+  }
+  publish(topic, txt) {
+    const t = mqStr(topic), p = TE.encode(txt);
+    const body = new Uint8Array(t.length + p.length); body.set(t); body.set(p, t.length);
+    this.raw(mqPacket(0x30, body));
+  }
+  close() {
+    this.connFail = null; this.onClose = () => {}; clearInterval(this.ping);
+    try { this.raw(Uint8Array.from([0xE0, 0])); this.ws.close(); } catch (e) {}
+  }
+}
+
+// conexão que se reconecta sozinha (celular em segundo plano, Wi-Fi oscilando…)
+class Link {
+  constructor(url, id, will, subs) { this.url = url; this.id = id; this.will = will; this.subs = subs; this.dead = false; this.onMessage = () => {}; this.onReconnect = () => {}; this.onStatus = () => {}; this.up = false; }
+  async open() {
+    const m = new MqttWS(this.url, this.id, this.will);
+    m.onMessage = (t, x) => this.onMessage(t, x);
+    m.onClose = () => { this.up = false; this.onStatus(false); this.retry(); };
+    await m.connect();
+    for (const s of this.subs) await m.subscribe(s);
+    this.m = m; this.up = true; this.onStatus(true);
+  }
+  retry(delay = 1000) {
+    if (this.dead || this.retrying) return; this.retrying = true;
+    setTimeout(async () => {
+      this.retrying = false; if (this.dead) return;
+      try { await this.open(); this.onReconnect(); } catch (e) { this.retry(Math.min(delay * 2, 8000)); }
+    }, delay);
+  }
+  kick() { if (!this.up && !this.dead) { this.retrying = false; this.retry(10); } }
+  publish(topic, obj) { if (this.m && this.up) this.m.publish(topic, JSON.stringify(obj)); }
+  close() { this.dead = true; if (this.m) this.m.close(); }
+}
+
+class MqttHostT {
+  constructor() { this.onData = () => {}; this.onLeave = () => {}; this.onReconnect = () => {}; this.onStatus = () => {}; }
+  async start() {
+    let lastErr;
+    for (let b = 0; b < BROKERS.length; b++) {
+      const code = codeFor(b), base = TOPIC(code);
+      const link = new Link(BROKERS[b], 'h' + rid(), { topic: base + 'all', payload: JSON.stringify({ type: 'hostgone' }) }, [base + 'h']);
+      try { await link.open(); }
+      catch (e) { lastErr = e; link.close(); continue; }
+      this.code = code; this.base = base; this.link = link;
+      link.onMessage = (t, txt) => {
+        let m; try { m = JSON.parse(txt); } catch (e) { return; }
+        if (!m || typeof m.from !== 'string') return;
+        if (m.kind === 'bye') this.onLeave(m.from); else if (m.msg) this.onData(m.from, m.msg);
+      };
+      link.onReconnect = () => this.onReconnect();
+      link.onStatus = up => this.onStatus(up);
+      return code;
+    }
+    throw new Error('Não consegui conectar a nenhum servidor de salas. Confira sua internet e tente de novo.');
+  }
+  send(id, msg) { this.link.publish(this.base + 'c/' + id, msg); }
+  broadcast(msg) { this.link.publish(this.base + 'all', msg); }
+  kick() { this.link && this.link.kick(); }
+  close() { if (this.link) { this.link.publish(this.base + 'all', { type: 'hostgone' }); this.link.close(); } }
+}
+class MqttClientT {
+  constructor() { this.onData = () => {}; this.onClose = () => {}; this.onReconnect = () => {}; this.onStatus = () => {}; this.id = 'c' + rid(); }
+  async connect(code) {
+    this.base = TOPIC(code);
+    const link = new Link(BROKERS[brokerOf(code)], this.id, { topic: this.base + 'h', payload: JSON.stringify({ from: this.id, kind: 'bye' }) }, [this.base + 'c/' + this.id, this.base + 'all']);
+    try { await link.open(); }
+    catch (e) { link.close(); throw new Error('Não consegui conectar ao servidor da sala. Confira sua internet e tente de novo.'); }
+    link.onMessage = (t, txt) => { let m; try { m = JSON.parse(txt); } catch (e) { return; } if (m && m.type) this.onData(m); };
+    link.onReconnect = () => this.onReconnect();
+    link.onStatus = up => this.onStatus(up);
+    this.link = link;
+  }
+  send(msg) { this.link.publish(this.base + 'h', { from: this.id, msg }); }
+  kick() { this.link && this.link.kick(); }
+  close() { if (this.link) { this.link.publish(this.base + 'h', { from: this.id, kind: 'bye' }); this.link.close(); } }
+}
+
+// ---------- BroadcastChannel (testes no mesmo navegador: ?rede=local) ----------
+class LocalHostT {
+  constructor() { this.onData = () => {}; this.onLeave = () => {}; }
+  async start() {
+    const code = codeFor(0);
+    this.ch = new BroadcastChannel('sete-' + code);
+    this.ch.onmessage = e => {
+      const m = e.data; if (!m || m.to !== 'host') return;
+      if (m.kind === 'bye') this.onLeave(m.from); else if (m.kind === 'data') this.onData(m.from, m.msg);
+    };
+    return code;
+  }
+  send(id, msg) { this.ch.postMessage({ to: id, kind: 'data', msg }); }
+  broadcast(msg) { this.ch.postMessage({ to: '*', kind: 'data', msg }); }
+  close() { this.ch.postMessage({ to: '*', kind: 'data', msg: { type: 'hostgone' } }); this.ch.close(); }
+}
+class LocalClientT {
+  constructor() { this.onData = () => {}; this.onClose = () => {}; this.id = 'c' + rid(); }
+  async connect(code) {
+    this.ch = new BroadcastChannel('sete-' + code);
+    this.ch.onmessage = e => { const m = e.data; if (m && (m.to === this.id || m.to === '*')) this.onData(m.msg); };
+    addEventListener('beforeunload', () => this.ch.postMessage({ to: 'host', from: this.id, kind: 'bye' }));
+  }
+  send(msg) { this.ch.postMessage({ to: 'host', from: this.id, kind: 'data', msg }); }
+  close() { this.ch.postMessage({ to: 'host', from: this.id, kind: 'bye' }); this.ch.close(); }
+}
+const HostT = USE_LOCAL_NET ? LocalHostT : MqttHostT;
+const ClientT = USE_LOCAL_NET ? LocalClientT : MqttClientT;
+
+
+// ===== SALA (anfitrião autoritativo, visão privada por jogador) =====
+const MAX_SEATS = 6;
+const BOT_NAMES = ['Visconde Otávio', 'Dona Leopoldina', 'Comendador Bento', 'Sinhá Mariana', 'Padre Feijó', 'Madame Celeste', 'Coronel Tibúrcio'];
+function cleanName(n) { return String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16) || 'Jogador'; }
+
+class Room {
+  constructor(transport, pid, name, onLocal) {
+    this.t = transport; this.pid = pid; this.onLocal = onLocal; this.conns = new Map(); this.ver = 0;
+    this.s = { phase: 'lobby', code: '', hostPid: pid, solo: !transport, players: {}, order: [], react: 12, turnTime: 60, G: null };
+    this.addPlayer(pid, name, false);
+    if (transport) {
+      transport.onData = (c, m) => this.onData(c, m); transport.onLeave = c => this.onLeave(c);
+      transport.onReconnect = () => this.broadcast();
+      this.hb = setInterval(() => { if (this.conns.size && this.t.broadcast) this.t.broadcast({ type: 'hb', v: this.ver }); }, 3000);
+    }
+    this.tick = setInterval(() => this.onTick(), 200);
+    this.stageSeen = -1; this.deadline = 0; this.botAt = {};
+  }
+  addPlayer(id, name, bot) { this.s.players[id] = { id, name: cleanName(name), bot, on: true }; this.s.order.push(id); }
+  onData(c, m) {
+    if (!m || typeof m !== 'object') return;
+    const pid0 = this.conns.get(c);
+    if (m.type === 'sync') { if (pid0) this.t.send(c, { type: 'state', s: this.viewState(pid0) }); return; }
+    if (m.type === 'join') {
+      const pid = String(m.pid || '').slice(0, 40); if (!pid) return;
+      const p = this.s.players[pid];
+      if (p) { p.on = true; p.offSince = 0; if (this.s.phase === 'lobby') p.name = cleanName(m.name); }
+      else if (this.s.phase !== 'lobby') return this.t.send(c, { type: 'error', msg: 'A partida já começou nessa sala. Espere a próxima!' });
+      else if (this.s.order.length >= MAX_SEATS) return this.t.send(c, { type: 'error', msg: 'Sala cheia (máximo de ' + MAX_SEATS + '). Peça pro anfitrião tirar um robô.' });
+      else this.addPlayer(pid, m.name, false);
+      for (const [cc, pp] of this.conns) if (pp === pid && cc !== c) this.conns.delete(cc);
+      this.conns.set(c, pid); this.broadcast(); return;
+    }
+    if (pid0) this.handle(pid0, m);
+  }
+  onLeave(c) {
+    const pid = this.conns.get(c); this.conns.delete(c);
+    if (!pid || !this.s.players[pid] || [...this.conns.values()].includes(pid)) return;
+    if (this.s.phase === 'lobby') { delete this.s.players[pid]; this.s.order = this.s.order.filter(x => x !== pid); }
+    else { this.s.players[pid].on = false; this.s.players[pid].offSince = Date.now(); }
+    this.broadcast();
+  }
+  handle(pid, a) {
+    const s = this.s, isHost = pid === s.hostPid;
+    switch (a.type) {
+      case 'react': if (isHost && s.phase === 'lobby' && [8, 12, 20].includes(a.v)) s.react = a.v; break;
+      case 'turnTime': if (isHost && s.phase === 'lobby' && [0, 30, 60].includes(a.v)) s.turnTime = a.v; break;
+      case 'addBot': {
+        if (!isHost || s.phase !== 'lobby' || s.order.length >= MAX_SEATS) return;
+        const used = new Set(s.order.map(id => s.players[id].name));
+        this.addPlayer('bot' + Math.random().toString(36).slice(2, 8), BOT_NAMES.find(n => !used.has(n)) || 'Robô', true); break;
+      }
+      case 'removeBot': if (!isHost || s.phase !== 'lobby' || !s.players[a.id] || !s.players[a.id].bot) return; delete s.players[a.id]; s.order = s.order.filter(x => x !== a.id); break;
+      case 'start':
+        if (!isHost || s.phase !== 'lobby' || s.order.length < 2) return;
+        s.G = createGame(s.order.map(id => s.players[id])); s.phase = 'game'; this.stageSeen = -1; break;
+      case 'again':
+        if (!isHost || s.phase !== 'game') return;
+        s.order = s.order.filter(id => s.players[id].bot || s.players[id].on);
+        for (const id of Object.keys(s.players)) if (!s.order.includes(id)) delete s.players[id];
+        s.phase = 'lobby'; s.G = null; break;
+      case 'game': {
+        if (s.phase !== 'game' || !s.G) return;
+        const err = applyAction(s.G, pid, a.a);
+        if (err) { this.sendTo(pid, { type: 'error2', msg: err }); return; }
+        break;
+      }
+      default: return;
+    }
+    this.broadcast();
+  }
+  sendTo(pid, msg) { if (pid === this.pid) { this.onLocal(null, msg); return; } for (const [c, p] of this.conns) if (p === pid) this.t.send(c, msg); }
+  isAuto(id) { const p = this.s.players[id]; return p.bot || (!p.on && Date.now() - (p.offSince || 0) > 8000); }
+  stageTime(G) {
+    const st = G.turn.stage;
+    if (st === 'choose') return this.s.turnTime;
+    if (st === 'lose' || st === 'exchange') return 30;
+    return this.s.react;
+  }
+  onTick() {
+    const s = this.s, G = s.G;
+    if (s.phase !== 'game' || !G || G.ended) return;
+    const now = Date.now();
+    if (G.stageId !== this.stageSeen) { this.broadcast(); return; }
+    const t = G.turn; let changed = false;
+    for (const id of t.eligible) {
+      if (G.stageId !== this.stageSeen) break;
+      if (t.passed.includes(id)) continue;
+      if (this.botAt[id] == null && this.isAuto(id)) this.botAt[id] = now + 800;
+      if (this.botAt[id] != null && now >= this.botAt[id]) {
+        const a = botDecide(G, id) || timeoutAction(G, id);
+        if (applyAction(G, id, a)) applyAction(G, id, timeoutAction(G, id));
+        changed = true; break;
+      }
+    }
+    if (!changed && this.deadline && now > this.deadline && G.stageId === this.stageSeen) {
+      for (const id of t.eligible.slice()) {
+        if (G.stageId !== this.stageSeen) break;
+        if (!t.passed.includes(id)) { applyAction(G, id, timeoutAction(G, id)); changed = true; }
+      }
+    }
+    if (changed) this.broadcast();
+  }
+  viewState(pid) {
+    const s = this.s;
+    return { ...s, G: s.G ? viewFor(s.G, pid) : null, remaining: this.deadline ? Math.max(0, this.deadline - Date.now()) : 0, total: s.G && !s.G.ended ? this.stageTime(s.G) : 0, v: this.ver };
+  }
+  syncStage() {
+    const G = this.s.G; if (this.s.phase !== 'game' || !G || G.ended || G.stageId === this.stageSeen) return;
+    const now = Date.now(); this.stageSeen = G.stageId; const sec = this.stageTime(G);
+    this.deadline = sec ? now + sec * 1000 : 0; this.botAt = {};
+    const fast = G.turn.stage === 'choose' ? [900, 1700] : [900, 2600];
+    for (const id of G.turn.eligible) if (this.isAuto(id)) this.botAt[id] = now + fast[0] + Math.random() * (fast[1] - fast[0]);
+  }
+  broadcast() {
+    this.syncStage();
+    this.ver++;
+    if (this.t) {
+      if (this.s.phase === 'lobby' && this.t.broadcast) this.t.broadcast({ type: 'state', s: this.viewState(null) });
+      else for (const [c, pid] of this.conns) this.t.send(c, { type: 'state', s: this.viewState(pid) });
+    }
+    this.onLocal(this.viewState(this.pid));
+  }
+  close() { clearInterval(this.tick); clearInterval(this.hb); if (this.t) this.t.close(); }
+}
+
+// ===== INTERFACE =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+function myPid() { let id; try { id = sessionStorage.getItem('cc_pid'); } catch (e) {} if (!id) { id = 'p' + Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('cc_pid', id); } catch (e) {} } return id; }
+
+const App = { pid: myPid(), host: null, client: null, net: null, st: null, busy: false, ui: { pick: null, keep: [], help: false, sheet: false, lastLog: 0 } };
+const URL_CODE = (QS.get('sala') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+
+function toast(msg, ms = 3200) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms); }
+function netbar(msg) { const el = $('#netbar'); if (!el) return; el.textContent = msg || ''; el.classList.toggle('on', !!msg); }
+function setUrl(u) { try { history.replaceState(null, '', u); } catch (e) {} }
+function testQS() { return USE_LOCAL_NET ? '&rede=local' : QS.get('broker') ? '&broker=' + encodeURIComponent(QS.get('broker')) : ''; }
+function shareLink(code) { const ok = /^https?:$/.test(location.protocol) && location.href.indexOf('srcdoc') < 0; return ok ? location.origin + location.pathname + '?sala=' + code + testQS() : null; }
+function readName() { const v = ($('#nm') && $('#nm').value) || store.get('cc_nome', ''); const n = cleanName(v); store.set('cc_nome', n); return n; }
+function send(a) { if (App.host) App.host.handle(App.pid, a); else if (App.client) App.client.send(a); }
+function game(a) { App.ui.pick = null; send({ type: 'game', a }); }
+
+function onState(s, extra) {
+  if (!s) { if (extra && extra.type === 'error2') toast(extra.msg); return; }
+  const prev = App.st; App.st = s;
+  App.ui.deadline = s.remaining ? Date.now() + s.remaining : 0; App.ui.total = s.total || 0;
+  const G = s.G;
+  if (G) {
+    if (!prev || !prev.G || prev.G.stageId !== G.stageId) { App.ui.keep = []; if (G.turn.stage !== 'choose') App.ui.pick = null; }
+    const fresh = G.log.filter(l => l.n > App.ui.lastLog);
+    if (App.ui.lastLog && fresh.length) {
+      const big = fresh.filter(l => ['big', 'bluff', 'reveal', 'win'].includes(l.k)).pop();
+      if (big) flash(big.t, big.k);
+    }
+    App.ui.lastLog = G.log.length ? G.log[G.log.length - 1].n : 0;
+  } else App.ui.lastLog = 0;
+  if (prev && prev.phase !== s.phase) window.scrollTo(0, 0);
+  render();
+}
+function flash(txt, k) {
+  const el = document.createElement('div'); el.className = 'flash k-' + k; el.textContent = txt;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+}
+function leave() {
+  if (App.host) App.host.close(); if (App.client) App.client.close();
+  App.host = App.client = App.st = App.net = null; App.hostLost = false; netbar('');
+  setUrl(USE_LOCAL_NET ? '?rede=local' : location.pathname); render();
+}
+
+// ---------- conexão ----------
+function startSolo() { const name = readName(); App.host = new Room(null, App.pid, name, onState); App.host.s.code = 'SOLO'; App.host.handle(App.pid, { type: 'addBot' }); App.host.handle(App.pid, { type: 'addBot' }); }
+async function createRoom() {
+  if (App.busy) return; const name = readName(); App.busy = true; render();
+  try {
+    const t = new HostT(); const code = await t.start();
+    t.onStatus = up => netbar(up ? '' : 'Conexão caiu — reconectando… (mantenha esta aba aberta)');
+    App.host = new Room(t, App.pid, name, onState); App.host.s.code = code; App.net = t;
+    setUrl('?sala=' + code + testQS()); App.host.broadcast();
+  } catch (e) { toast(e.message || 'Erro de conexão.', 6000); }
+  App.busy = false; render();
+}
+async function joinRoom(code) {
+  code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 5) return toast('O código da sala tem 5 letras/números.');
+  if (App.busy) return; const name = readName(); App.busy = true; render();
+  try {
+    const t = new ClientT();
+    const join = () => t.send({ type: 'join', pid: App.pid, name });
+    t.onData = m => {
+      if (App.client !== t) return;
+      App.lastHeard = Date.now(); if (App.hostLost) { App.hostLost = false; netbar(''); }
+      if (m.type === 'state') { App.lastV = m.s.v; onState(m.s); }
+      else if (m.type === 'hb') { if (!App.st) join(); else if (m.v !== App.lastV) t.send({ type: 'sync' }); }
+      else if (m.type === 'error') { toast(m.msg, 6000); leave(); }
+      else if (m.type === 'error2') toast(m.msg);
+      else if (m.type === 'hostgone') { toast('O anfitrião fechou a sala.', 6000); leave(); }
+    };
+    t.onStatus = up => netbar(up ? '' : 'Sua conexão caiu — reconectando…');
+    t.onReconnect = () => { join(); t.send({ type: 'sync' }); };
+    await t.connect(code);
+    App.client = t; App.net = t; App.lastHeard = Date.now();
+    setUrl('?sala=' + code + testQS()); join();
+    const t0 = Date.now();
+    const iv = setInterval(() => {
+      if (App.client !== t || App.st) return clearInterval(iv);
+      if (Date.now() - t0 > 14000) { clearInterval(iv); toast('Sala não encontrada. Confira o código e peça pro anfitrião deixar a aba aberta.', 7000); leave(); return; }
+      join();
+    }, 2000);
+  } catch (e) { toast(e.message || 'Erro de conexão.', 6000); }
+  App.busy = false; render();
+}
+setInterval(() => { if (App.client && App.st && Date.now() - (App.lastHeard || 0) > 10000 && !App.hostLost) { App.hostLost = true; netbar('Sem sinal do anfitrião… se ele fechou a aba, a sala acabou.'); } }, 2000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && App.net && App.net.kick) App.net.kick(); });
+
+// ---------- componentes ----------
+function cardHTML(c, opts = {}) {
+  if (!c.r) return `<div class="card back ${opts.sm ? 'sm' : ''}"><span>⚜</span></div>`;
+  const R = ROLES[c.r];
+  return `<div class="card ${c.dead ? 'dead' : ''} ${opts.sm ? 'sm' : ''} ${opts.cls || ''}" style="--rc:${R.c}" ${opts.attr || ''}>
+    <div class="ci">${R.i}</div><div class="cn">${R.n}</div>${opts.sm ? '' : `<div class="cd">${esc(R.act !== '—' ? R.act : R.block)}</div>`}${c.dead ? '<div class="x">✖</div>' : ''}</div>`;
+}
+function coins(n) { return `<span class="coins">🪙 <b>${n}</b></span>`; }
+const pname = (G, id) => id === App.pid ? 'Você' : esc(G.players[id].name);
+
+function situation(G) {
+  const t = G.turn, A = t.act ? ACTIONS[t.act] : null;
+  const tgt = t.target ? ` contra <b>${pname(G, t.target)}</b>` : '';
+  if (G.ended) return `<b>${pname(G, G.winner)}</b> ${G.winner === App.pid ? 'venceu' : 'venceu'}!`;
+  switch (t.stage) {
+    case 'choose': return t.pid === App.pid ? 'Sua vez: escolha uma ação.' : `Vez de <b>${pname(G, t.pid)}</b>…`;
+    case 'challenge': {
+      const cl = t.claim;
+      if (cl.kind === 'action') return `<b>${pname(G, cl.pid)}</b> diz ter ${ROLES[cl.role].i} <b>${ROLES[cl.role].n}</b> e quer <b>${A.n}</b>${tgt}. Alguém duvida?`;
+      return `<b>${pname(G, cl.pid)}</b> bloqueia com ${ROLES[cl.role].i} <b>${ROLES[cl.role].n}</b>. Alguém duvida?`;
+    }
+    case 'block':
+      if (t.act === 'favor') return `<b>${pname(G, t.pid)}</b> pede um favor (+2). Alguém bloqueia com 👑 Barão?`;
+      return `<b>${pname(G, t.pid)}</b> vai de <b>${A.n}</b>${tgt}. ${t.target === App.pid ? 'Você pode bloquear' : pname(G, t.target) + ' pode bloquear'} com ${A.blockBy.map(r => ROLES[r].i + ' ' + ROLES[r].n).join(' ou ')}.`;
+    case 'lose': return `<b>${pname(G, t.eligible[0])}</b> precisa revelar uma carta (${esc(t.loseWhy || '')}).`;
+    case 'exchange': return `<b>${pname(G, t.pid)}</b> está tramando com o Diplomata…`;
+  }
+  return '';
+}
+
+// ---------- telas ----------
+function renderHome() {
+  const name = store.get('cc_nome', '');
+  return `
+  <main class="home">
+    <section class="hero">
+      <div class="fan">${ROLE_KEYS.map((r, i) => `<div class="card mini" style="--rc:${ROLES[r].c};--i:${i}"><div class="ci">${ROLES[r].i}</div><div class="cn">${ROLES[r].n}</div></div>`).join('')}</div>
+      <h1>Conchavo</h1>
+      <p class="kick">intriga na Corte · Rio, 1889</p>
+      <p class="lede">Cada um tem dois personagens escondidos. Diga que tem o Barão, mesmo sem ter. Desconfie de todo mundo. Quem perder as duas influências está fora — o último de pé domina a Corte.</p>
+    </section>
+    <section class="panel start">
+      <label class="fld"><span>Seu nome</span><input id="nm" maxlength="16" placeholder="Ex.: Rafa" value="${esc(name)}"></label>
+      ${URL_CODE ? `<div class="invite">Convite para a sala <b>${esc(URL_CODE)}</b></div><button class="btn gold big" data-act="join">${App.busy ? 'Conectando…' : 'Entrar na sala ' + esc(URL_CODE)}</button>` : ''}
+      <div class="two">
+        <button class="btn ${URL_CODE ? '' : 'gold'}" data-act="create" ${App.busy ? 'disabled' : ''}>${App.busy && !URL_CODE ? 'Criando…' : 'Criar sala online'}</button>
+        <button class="btn" data-act="solo" ${App.busy ? 'disabled' : ''}>Jogar contra robôs</button>
+      </div>
+      <div class="joinrow"><input id="code" maxlength="5" placeholder="CÓDIGO" value="${esc(URL_CODE)}" autocapitalize="characters" spellcheck="false"><button class="btn" data-act="join" ${App.busy ? 'disabled' : ''}>Entrar</button></div>
+      <button class="link center" data-act="help">📖 Como jogar</button>
+    </section>
+    <footer class="foot">Jogo original de blefe e dedução para 2 a 6 pessoas.</footer>
+  </main>`;
+}
+
+function renderLobby() {
+  const s = App.st, isHost = s.hostPid === App.pid, link = shareLink(s.code);
+  const seats = s.order.map(id => {
+    const p = s.players[id];
+    return `<li><span class="av">${p.bot ? '🤖' : esc(p.name[0].toUpperCase())}</span><b>${esc(p.name)}</b>${id === App.pid ? ' <em>(você)</em>' : ''}
+      ${id === s.hostPid ? '<span class="tag gold">anfitrião</span>' : ''}${p.bot ? '<span class="tag">robô</span>' : ''}${!p.on ? '<span class="tag red">offline</span>' : ''}
+      ${p.bot && isHost ? `<button class="x" data-act="removeBot" data-v="${esc(id)}" title="Tirar robô">✕</button>` : ''}</li>`;
+  }).join('') + (s.order.length < MAX_SEATS ? `<li class="emptyseat">${isHost ? '<button class="btn sm" data-act="addBot">+ Adicionar robô</button>' : ''}<span class="muted">${s.solo ? '' : 'Lugar livre — mande o link'}</span></li>` : '');
+  const seg = (act, v, cur, label) => `<button class="seg ${cur === v ? 'on' : ''}" ${isHost ? `data-act="${act}" data-v="${v}"` : 'disabled'}>${label}</button>`;
+  return `
+  <main class="lobby">
+    <header class="top"><button class="link" data-act="leave">← Sair</button><div class="brand">Conchavo</div><button class="link" data-act="help">📖 Regras</button></header>
+    ${s.solo ? '' : `<section class="panel room"><div class="code"><span>Código da sala</span><strong>${esc(s.code)}</strong></div>
+      ${link ? `<div class="share"><input readonly id="lnk" value="${esc(link)}"><button class="btn" data-act="copy">Copiar link</button></div>` : '<p class="muted small">Passe o código pros amigos (o link aparece quando o jogo está publicado num site).</p>'}
+      <p class="muted small">${isHost ? 'Você é o anfitrião: mantenha esta aba aberta durante a partida.' : 'Esperando o anfitrião começar.'}</p></section>`}
+    <section class="panel"><h2>Mesa (${s.order.length}/${MAX_SEATS})</h2><ul class="seats">${seats}</ul>
+      <p class="muted small">Melhor com 3 a 6. Robôs blefam e desconfiam — não confie neles.</p></section>
+    <section class="panel"><h2>Tempo para reagir</h2><div class="segs">${seg('react', 8, s.react, '8s · tenso')}${seg('react', 12, s.react, '12s')}${seg('react', 20, s.react, '20s · tranquilo')}</div>
+      <h2>Tempo da vez</h2><div class="segs">${seg('turnTime', 30, s.turnTime, '30s')}${seg('turnTime', 60, s.turnTime, '60s')}${seg('turnTime', 0, s.turnTime, 'sem limite')}</div>
+      <p class="muted small">Quem não reagir a tempo deixa passar. Quem cair da conexão joga no automático até voltar.</p></section>
+    <div class="cta">${isHost ? `<button class="btn gold big" data-act="start" ${s.order.length < 2 ? 'disabled' : ''}>${s.order.length < 2 ? 'Precisa de pelo menos 2 jogadores' : 'Abrir a sessão da Corte ▸'}</button>` : '<div class="waiting">Aguardando o anfitrião…</div>'}</div>
+  </main>`;
+}
+
+function renderGame() {
+  const s = App.st, G = s.G, t = G.turn, me = G.players[App.pid];
+  const isHost = s.hostPid === App.pid;
+  const mineChoose = !G.ended && t.stage === 'choose' && t.pid === App.pid;
+  const myReact = !G.ended && t.eligible.includes(App.pid) && !t.passed.includes(App.pid);
+  // assentos dos outros
+  const others = G.order.filter(id => id !== App.pid);
+  const seats = others.map(id => {
+    const p = G.players[id], alive = isAlive(p), sp = s.players[id] || {};
+    const targetable = App.ui.pick && alive;
+    const waiting = t.eligible.includes(id) && !t.passed.includes(id) && !G.ended;
+    const passed = t.passed.includes(id);
+    return `<div class="seat ${t.pid === id && !G.ended ? 'turn' : ''} ${alive ? '' : 'out'} ${targetable ? 'tgt' : ''} ${G.winner === id ? 'win' : ''}" ${targetable ? `data-act="target" data-v="${esc(id)}"` : ''}>
+      <div class="sh"><b>${esc(p.name)}</b>${sp.bot ? '<small>🤖</small>' : ''}${sp.on === false ? '<small class="off">offline</small>' : ''}</div>
+      <div class="sc">${p.cards.map(c => cardHTML(c, { sm: true })).join('')}</div>
+      <div class="sf">${coins(p.coins)}${waiting ? '<span class="think">pensando…</span>' : passed && (t.stage === 'challenge' || t.stage === 'block') ? '<span class="ok">deixou passar</span>' : ''}${!alive ? '<span class="dead">fora</span>' : ''}</div>
+      ${targetable ? '<div class="tgtlbl">escolher alvo</div>' : ''}
+    </div>`;
+  }).join('');
+
+  // painel de reação / ação
+  let panel = '';
+  if (G.ended) {
+    panel = `<div class="endbox"><div class="crown">👑</div><h2>${G.winner === App.pid ? 'Você domina a Corte!' : esc(G.players[G.winner].name) + ' domina a Corte!'}</h2>
+      <p class="muted">Todas as cartas foram reveladas.</p>${isHost ? '<button class="btn gold big" data-act="again">Nova partida ▸</button>' : '<div class="waiting">O anfitrião pode começar outra partida.</div>'}</div>`;
+  } else if (mineChoose) {
+    const must = me.coins >= 10;
+    const btn = k => {
+      const A = ACTIONS[k]; const cant = (A.cost && me.coins < A.cost) || (must && k !== 'golpe');
+      const real = A.claim ? holds(me, A.claim) : null;
+      return `<button class="abtn ${A.claim ? 'claim' : ''} ${App.ui.pick === k ? 'on' : ''}" ${cant ? 'disabled' : `data-act="do" data-v="${k}"`} ${A.claim ? `style="--rc:${ROLES[A.claim].c}"` : ''}>
+        <span class="ai">${A.i}</span><b>${A.n}</b><small>${esc(A.d)}</small>${A.claim ? `<em class="${real ? 'yes' : 'bl'}">${real ? 'você tem' : 'blefe!'}</em>` : ''}</button>`;
+    };
+    panel = `<div class="acts">${ACT_ORDER.map(btn).join('')}</div>
+      ${App.ui.pick ? `<div class="pickbar">Escolha um rival na mesa para <b>${ACTIONS[App.ui.pick].n}</b>. <button class="btn sm" data-act="cancel">Cancelar</button></div>` : ''}
+      ${must ? '<div class="must">Com 10 moedas ou mais, o Golpe é obrigatório.</div>' : ''}`;
+  } else if (myReact && t.stage === 'challenge') {
+    const cl = t.claim;
+    panel = `<div class="react"><div class="q">${situation(G)}</div>
+      <div class="rb"><button class="btn red big" data-act="challenge">⚔️ Duvido!</button><button class="btn big" data-act="pass">Deixar passar</button></div>
+      <p class="muted small">Se ${esc(G.players[cl.pid].name)} tiver ${ROLES[cl.role].n}, você perde uma influência. Se for blefe, quem perde é ${esc(G.players[cl.pid].name)}.</p></div>`;
+  } else if (myReact && t.stage === 'block') {
+    const A = ACTIONS[t.act];
+    panel = `<div class="react"><div class="q">${situation(G)}</div>
+      <div class="rb">${A.blockBy.map(r => `<button class="btn big blockb" style="--rc:${ROLES[r].c}" data-act="block" data-v="${r}">🛡️ Bloquear com ${ROLES[r].i} ${ROLES[r].n}<em class="${holds(me, r) ? 'yes' : 'bl'}">${holds(me, r) ? 'você tem' : 'blefe!'}</em></button>`).join('')}
+      <button class="btn big" data-act="pass">Deixar passar</button></div></div>`;
+  } else if (myReact && t.stage === 'lose') {
+    panel = `<div class="react"><div class="q">Você perdeu uma influência (${esc(t.loseWhy || '')}). <b>Escolha a carta que vai revelar.</b></div></div>`;
+  } else if (myReact && t.stage === 'exchange' && t.pool) {
+    const k = t.keep;
+    panel = `<div class="react"><div class="q">Tramando: escolha <b>${k}</b> carta${k > 1 ? 's' : ''} para ficar. As outras voltam ao baralho.</div>
+      <div class="pool">${t.pool.map((r, i) => cardHTML({ r, dead: false }, { cls: App.ui.keep.includes(i) ? 'picked' : '', attr: `data-act="keep" data-v="${i}"` })).join('')}</div>
+      <button class="btn gold big" data-act="keepok" ${App.ui.keep.length === k ? '' : 'disabled'}>Ficar com estas</button></div>`;
+  } else {
+    panel = `<div class="react wait"><div class="q">${situation(G)}</div>${t.stage !== 'choose' && !t.eligible.includes(App.pid) ? '<p class="muted small">Você não participa desta decisão.</p>' : ''}</div>`;
+  }
+
+  const myCards = me ? me.cards.map((c, i) => {
+    const loseMe = myReact && t.stage === 'lose' && !c.dead;
+    return cardHTML(c, { cls: loseMe ? 'choose' : '', attr: loseMe ? `data-act="lose" data-v="${i}"` : '' });
+  }).join('') : '';
+  const logHtml = G.log.slice().reverse().slice(0, 16).map(l => `<li class="k-${l.k}">${esc(l.t)}</li>`).join('');
+  const timer = !G.ended && App.ui.total ? `<div class="tbar"><i><em id="tbar"></em></i><span id="tsec"></span></div>` : '';
+  return `
+  <main class="game">
+    <header class="top"><button class="link" data-act="leave">← Sair</button><div class="brand">Conchavo</div><button class="link" data-act="help">📖 Regras</button></header>
+    <div class="ggrid">
+      <div class="colM">
+        <section class="table">${seats}</section>
+        <section class="court">
+          <div class="deck"><div class="card back sm"><span>⚜</span></div><small>${G.deck} no baralho</small></div>
+          <div class="sit">${situation(G)}${timer}</div>
+        </section>
+        <section class="panel mine ${me && !isAlive(me) ? 'out' : ''} ${t.pid === App.pid && !G.ended ? 'turn' : ''}">
+          <div class="mh"><b>${me ? (isAlive(me) ? 'Suas cartas' : 'Você está fora — assista ao final') : 'Espectador'}</b>${me ? coins(me.coins) : ''}</div>
+          <div class="hand">${myCards}</div>
+          ${panel}
+        </section>
+      </div>
+      <aside class="colS">
+        <section class="panel sheet"><h3>Personagens <small>3 de cada no baralho</small></h3>
+          ${ROLE_KEYS.map(r => `<div class="sr" style="--rc:${ROLES[r].c}"><span class="si">${ROLES[r].i}</span><div><b>${ROLES[r].n}</b>${ROLES[r].act !== '—' ? `<small>${esc(ROLES[r].act)}</small>` : ''}${ROLES[r].block !== '—' ? `<small class="bk">${esc(ROLES[r].block)}</small>` : ''}</div></div>`).join('')}
+          <div class="sr gen"><span class="si">🪙</span><div><b>Qualquer um</b><small>Renda +1 · Pedir favor +2 · Golpe (7🪙)</small></div></div>
+        </section>
+        <section class="panel log"><h3>Registro</h3><ul>${logHtml}</ul></section>
+      </aside>
+    </div>
+  </main>`;
+}
+
+function renderHelp() {
+  if (!App.ui.help) return '';
+  return `<div class="modal" data-act="closehelp"><div class="mbox" data-stop="1"><button class="x big" data-act="closehelp">✕</button>
+    <h2>Como jogar Conchavo</h2>
+    <p>Cada jogador começa com <b>2 cartas escondidas</b> (suas influências) e <b>2 moedas</b>. Perdeu as duas cartas, está fora. O último com influência vence.</p>
+    <h3>Na sua vez, escolha uma ação</h3>
+    <ul>
+      <li>🪙 <b>Renda:</b> +1 moeda. Ninguém impede.</li>
+      <li>🤝 <b>Pedir favor:</b> +2 moedas. Qualquer um que diga ter o Barão pode bloquear.</li>
+      <li>💥 <b>Golpe:</b> pague 7 moedas — um rival perde uma influência. Não tem defesa. Com 10+ moedas, é obrigatório.</li>
+      <li>👑 <b>Cobrar imposto</b> (Barão): +3 moedas.</li>
+      <li>🗡️ <b>Emboscada</b> (Capanga): pague 3 — um rival perde uma influência. A Baronesa bloqueia.</li>
+      <li>⚓ <b>Extorquir</b> (Capitão): tome 2 moedas de um rival. Capitão ou Diplomata bloqueiam.</li>
+      <li>📜 <b>Tramar</b> (Diplomata): compre 2 cartas, fique com as que quiser e devolva 2.</li>
+    </ul>
+    <h3>O segredo: você pode mentir</h3>
+    <p>Você pode usar a ação de qualquer personagem, <b>mesmo sem ter a carta</b>. Também pode bloquear dizendo ter um personagem que não tem.</p>
+    <h3>Duvido!</h3>
+    <p>Quando alguém diz ter um personagem (para agir ou bloquear), qualquer um pode duvidar:</p>
+    <ul>
+      <li>Se era <b>verdade</b>, quem duvidou perde uma influência. A carta mostrada volta ao baralho e o dono pega outra.</li>
+      <li>Se era <b>blefe</b>, o mentiroso perde uma influência e a ação (ou bloqueio) não vale.</li>
+    </ul>
+    <p class="muted">Dica: as cartas reveladas são públicas. Se as 3 Baronesas já apareceram, ninguém mais tem Baronesa…</p>
+  </div></div>`;
+}
+
+function render() {
+  const s = App.st; let html;
+  if (!s) html = renderHome(); else if (s.phase === 'lobby') html = renderLobby(); else html = renderGame();
+  const nm = $('#nm'), cd = $('#code'); const keep = nm ? { nm: nm.value, cd: cd && cd.value } : null;
+  $('#app').innerHTML = html + renderHelp();
+  if (keep && $('#nm')) { $('#nm').value = keep.nm; if ($('#code') && keep.cd != null) $('#code').value = keep.cd; }
+  tickTimer();
+}
+function tickTimer() {
+  const b = $('#tbar'); if (!b) return;
+  const rem = Math.max(0, (App.ui.deadline || 0) - Date.now()), tot = (App.ui.total || 1) * 1000;
+  b.style.width = Math.min(100, rem / tot * 100) + '%';
+  const sec = $('#tsec'); if (sec) sec.textContent = Math.ceil(rem / 1000) + 's';
+  b.parentElement.parentElement.classList.toggle('hurry', rem < 4000);
+}
+setInterval(tickTimer, 200);
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  if (el.dataset.act === 'closehelp' && e.target.closest('[data-stop]') && !e.target.closest('.x')) return;
+  const v = el.dataset.v, s = App.st;
+  switch (el.dataset.act) {
+    case 'solo': return startSolo();
+    case 'create': return createRoom();
+    case 'join': return joinRoom(($('#code') && $('#code').value) || URL_CODE);
+    case 'leave': if (!App.host || App.st.solo || confirm('Sair da sala? Se você é o anfitrião, a partida acaba para todos.')) leave(); return;
+    case 'help': App.ui.help = true; return render();
+    case 'closehelp': App.ui.help = false; return render();
+    case 'copy': { const inp = $('#lnk'); (navigator.clipboard ? navigator.clipboard.writeText(inp.value) : Promise.reject()).then(() => toast('Link copiado!'), () => { inp.select(); document.execCommand('copy'); toast('Link copiado!'); }); return; }
+    case 'react': return send({ type: 'react', v: +v });
+    case 'turnTime': return send({ type: 'turnTime', v: +v });
+    case 'addBot': return send({ type: 'addBot' });
+    case 'removeBot': return send({ type: 'removeBot', id: v });
+    case 'start': return send({ type: 'start' });
+    case 'again': return send({ type: 'again' });
+    case 'do': {
+      const A = ACTIONS[v];
+      if (A.target) {
+        const rivals = s.G.order.filter(id => id !== App.pid && isAlive(s.G.players[id]));
+        if (rivals.length === 1) return game({ type: 'act', act: v, target: rivals[0] });
+        App.ui.pick = App.ui.pick === v ? null : v; return render();
+      }
+      return game({ type: 'act', act: v });
+    }
+    case 'cancel': App.ui.pick = null; return render();
+    case 'target': return game({ type: 'act', act: App.ui.pick, target: v });
+    case 'challenge': return game({ type: 'challenge' });
+    case 'pass': return game({ type: 'pass' });
+    case 'block': return game({ type: 'block', role: v });
+    case 'lose': return game({ type: 'lose', i: +v });
+    case 'keep': {
+      const i = +v, k = App.ui.keep, max = s.G.turn.keep;
+      if (k.includes(i)) k.splice(k.indexOf(i), 1); else if (k.length < max) k.push(i); else { k.shift(); k.push(i); }
+      return render();
+    }
+    case 'keepok': { const idx = App.ui.keep.slice(); App.ui.keep = []; return game({ type: 'keep', idx }); }
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'code') joinRoom(e.target.value); if (e.key === 'Escape') { if (App.ui.help) { App.ui.help = false; render(); } else if (App.ui.pick) { App.ui.pick = null; render(); } } });
+addEventListener('beforeunload', e => { if (App.host && App.st && !App.st.solo && App.st.order.some(id => !App.st.players[id].bot && id !== App.pid)) { e.preventDefault(); e.returnValue = ''; } });
+render();
+
+</script>
+</body>
+</html>
